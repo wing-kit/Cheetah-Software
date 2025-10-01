@@ -63,11 +63,22 @@ s: simulation, r: robot
 
 
 ## Dependencies:
-- Qt 5.10 - https://www.qt.io/download-qt-installer
-- LCM - https://lcm-proj.github.io/ (Please make it sure that you have a java to let lcm compile java-extension together)
-- Eigen - http://eigen.tuxfamily.org
+
+### Quick Setup for Ubuntu 22.04 LTS
+Run the automated setup script:
+```
+./scripts/setup_ubuntu_22.04.sh
+```
+
+### Manual Installation
+- Qt 5.10+ - On Ubuntu 22.04: `sudo apt install qtbase5-dev libqt5gamepad5-dev`
+- LCM - https://lcm-proj.github.io/ (Please make sure that you have Java to let LCM compile java-extension together)
+- Eigen - On Ubuntu 22.04: `sudo apt install libeigen3-dev`
 - `mesa-common-dev`
 - `freeglut3-dev`
 - `libblas-dev liblapack-dev`
+- `coinor-libipopt-dev` (for Ipopt support)
 
 To use Ipopt, use CMake Ipopt option. Ex) cmake -DIPOPT_OPTION=ON ..
+
+See `documentation/getting_started.md` for detailed installation instructions.

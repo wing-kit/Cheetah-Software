@@ -3,6 +3,31 @@ This page explains how to download and install the software, run the MIT Control
 
 # Install dependencies
 
+## Ubuntu 22.04 LTS (Recommended)
+
+Packages:
+```
+sudo apt update
+sudo apt install -y mesa-common-dev freeglut3-dev coinor-libipopt-dev \
+    libblas-dev liblapack-dev gfortran cmake gcc build-essential \
+    libglib2.0-dev qtbase5-dev libqt5gamepad5-dev libeigen3-dev \
+    default-jdk git
+```
+
+LCM 1.4.0+ installation:
+```
+cd /tmp
+git clone https://github.com/lcm-proj/lcm.git
+cd lcm
+mkdir build && cd build
+cmake ..
+make
+sudo make install
+sudo ldconfig
+```
+
+## Ubuntu 18.10 / 19.04 (Legacy)
+
 Packages:
 ```
 sudo apt install mesa-common-dev freeglut3-dev coinor-libipopt-dev libblas-dev liblapack-dev gfortran liblapack-dev coinor-libipopt-dev cmake gcc build-essential libglib2.0-dev
@@ -13,7 +38,7 @@ Others:
 - Qt 5.10.0 or newer (requires the gamepad library) (https://www.qt.io/download-qt-installer)
 - Eigen (http://eigen.tuxfamily.org/)
 
-NOTE: on Ubuntu 18.10 or 19.04, you may instead install Qt with
+NOTE: Qt can be installed with apt:
 ```
 sudo apt install libqt5 libqt5gamepad5
 ```
