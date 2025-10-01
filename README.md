@@ -8,13 +8,31 @@ The sim folder will contain the simulation program. It is the only program which
 The third-party will contain *small* third party libraries that we have modified. This should just be libsoem for Cheetah 3, which Pat modified at one point.
 
 ## Build
-To build all code:
+To build all code (host Ubuntu 22.04):
 ```
 mkdir build
 cd build
 cmake ..
 ./../scripts/make_types.sh
 make -j4
+```
+
+### Build and run with Docker (Ubuntu 22.04)
+If you prefer an isolated environment, use the provided `Dockerfile`:
+```
+docker build -t cheetah-ubuntu-22.04 .
+docker run --rm -it \
+  -v $(pwd):/workspace \
+  -w /workspace \
+  cheetah-ubuntu-22.04 bash -lc "mkdir -p build && cd build && cmake .. && ../scripts/make_types.sh && make -j$(nproc)"
+```
+Run binaries (example):
+```
+docker run --rm -it \
+  -v $(pwd):/workspace \
+  -w /workspace/build \
+  --env QT_QPA_PLATFORM=xcb \
+  cheetah-ubuntu-22.04 ./sim/sim
 ```
 
 If you are building code on your computer that you would like to copy over to the mini cheetah, you must replace the cmake command with

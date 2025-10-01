@@ -1,11 +1,19 @@
 # Getting Started
 This page explains how to download and install the software, run the MIT Controller, and how to create a controller of your own.
 
-# Install dependencies
+# Install dependencies (Ubuntu 22.04)
 
 Packages:
 ```
-sudo apt install mesa-common-dev freeglut3-dev coinor-libipopt-dev libblas-dev liblapack-dev gfortran liblapack-dev coinor-libipopt-dev cmake gcc build-essential libglib2.0-dev
+sudo apt update && sudo apt install -y \
+  build-essential cmake git pkg-config \
+  mesa-common-dev freeglut3-dev libglu1-mesa-dev \
+  coinor-libipopt-dev libblas-dev liblapack-dev gfortran \
+  libglib2.0-dev \
+  qtbase5-dev qtbase5-dev-tools qtchooser qtgamepad5-dev libqt5gamepad5 \
+  lcm liblcm-dev \
+  openjdk-11-jdk-headless \
+  doxygen
 ```
 
 Others:
@@ -13,10 +21,7 @@ Others:
 - Qt 5.10.0 or newer (requires the gamepad library) (https://www.qt.io/download-qt-installer)
 - Eigen (http://eigen.tuxfamily.org/)
 
-NOTE: on Ubuntu 18.10 or 19.04, you may instead install Qt with
-```
-sudo apt install libqt5 libqt5gamepad5
-```
+Note (Qt on 22.04): Qt 5 is available via apt. If you need the online installer, use the Qt Maintenance Tool, but the packages above are sufficient for building `sim`.
 
 
 # Download and build code
