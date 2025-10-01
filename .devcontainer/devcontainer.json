@@ -1,0 +1,22 @@
+{
+  "name": "Cheetah Software - Ubuntu 22.04",
+  "build": {
+    "dockerfile": "../Dockerfile",
+    "context": ".."
+  },
+  "remoteUser": "root",
+  "workspaceFolder": "/workspace",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-vscode.cpptools",
+        "twxs.cmake",
+        "ms-vscode.cmake-tools",
+        "llvm-vs-code-extensions.vscode-clangd"
+      ]
+    }
+  },
+  "features": {},
+  "postCreateCommand": "bash -lc 'echo Devcontainer ready'"
+}
+
